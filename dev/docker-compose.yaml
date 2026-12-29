@@ -1,0 +1,24 @@
+name: ems-algasensors-temperature-monitoring
+services:
+  app:
+    build:
+      # Contexto de build é a raiz do projeto (dev/ fica um nível abaixo),
+      # para que o Dockerfile tenha acesso ao gradlew, src/, etc.
+      context: ..
+      dockerfile: dev/Dockerfile
+    image: ems-algasensors-temperature-monitoring:dev
+    # Carrega variáveis de ambiente locais (ex.: SERVER-PORT) dentro do container.
+    env_file:
+      - local.env
+    environment:
+      # application.yaml define server.address: localhost (bom para rodar fora
+      # do Docker). Dentro do container isso faz o Tomcat escutar só em
+      # 127.0.0.1, e o mapeamento de porta do Docker não alcança esse socket
+      # vindo de fora. Sobrescreve só aqui para o Tomcat aceitar conexões
+      # vindas da rede do container (0.0.0.0).
+      SERVER_ADDRESS: "0.0.0.0"
+    ports:
+      # Porta da aplicação (host:container).
+      - "8081:8081"
+      # Porta do debug remoto (JDWP), usada pelo IntelliJ para conectar o debugger.
+      - "5006:5006"
