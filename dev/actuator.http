@@ -1,0 +1,11 @@
+### Actuator - index (discovery dos endpoints disponíveis)
+GET {{base-path}}/actuator
+
+### Actuator - health geral
+GET {{base-path}}/actuator/health
+
+### Actuator - liveness probe
+GET {{base-path}}/actuator/health/liveness
+
+### Actuator - readiness probe
+GET {{base-path}}/actuator/health/readiness
